@@ -1,0 +1,11 @@
+# Sentinel.AI Evidence Module Requirements
+cryptography>=3.4.0
+cryptography>=41.0.0
+Pillow>=10.0.0
+selenium>=4.15.0
+scapy>=2.5.0
+
+# Optional dependencies for advanced features
+# selenium>=4.0.0          # For web screenshots
+# scapy>=2.4.0            # For network packet capture
+# pyshark>=0.4.0          # For PCAP analysis

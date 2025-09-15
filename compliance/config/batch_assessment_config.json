@@ -1,0 +1,73 @@
+{
+  "description": "Batch compliance assessment configuration",
+  "version": "1.0",
+  "settings": {
+    "default_frameworks": ["owasp_top10", "owasp_asvs", "nist_csf"],
+    "export_formats": ["json", "html"],
+    "auto_save": true,
+    "notification_email": "security@company.com"
+  },
+  "assets": [
+    {
+      "asset_id": "web-app-production",
+      "asset_name": "Production Web Application",
+      "asset_type": "web_application",
+      "findings_file": "findings/web-app-prod-findings.json",
+      "frameworks": ["owasp_top10", "owasp_asvs", "pci_dss"],
+      "priority": "high",
+      "owner": "development-team@company.com"
+    },
+    {
+      "asset_id": "api-gateway",
+      "asset_name": "API Gateway Service",
+      "asset_type": "api",
+      "findings_file": "findings/api-gateway-findings.json",
+      "frameworks": ["owasp_top10", "nist_csf", "iso_27001"],
+      "priority": "high",
+      "owner": "platform-team@company.com"
+    },
+    {
+      "asset_id": "mobile-app-ios",
+      "asset_name": "iOS Mobile Application",
+      "asset_type": "mobile_application",
+      "findings_file": "findings/ios-app-findings.json",
+      "frameworks": ["owasp_top10", "owasp_asvs"],
+      "priority": "medium",
+      "owner": "mobile-team@company.com"
+    },
+    {
+      "asset_id": "cloud-infrastructure",
+      "asset_name": "AWS Cloud Infrastructure",
+      "asset_type": "cloud_infrastructure",
+      "findings_file": "findings/cloud-infra-findings.json",
+      "frameworks": ["nist_csf", "cis_benchmarks", "iso_27001"],
+      "priority": "critical",
+      "owner": "devops-team@company.com"
+    },
+    {
+      "asset_id": "payment-service",
+      "asset_name": "Payment Processing Service",
+      "asset_type": "microservice",
+      "findings_file": "findings/payment-service-findings.json",
+      "frameworks": ["pci_dss", "owasp_top10", "soc2"],
+      "priority": "critical",
+      "owner": "payments-team@company.com"
+    }
+  ],
+  "reporting": {
+    "formats": ["json", "html"],
+    "email_recipients": [
+      "ciso@company.com",
+      "security-team@company.com",
+      "compliance@company.com"
+    ],
+    "dashboard_url": "https://sentinel.company.com/compliance-dashboard",
+    "retention_days": 365
+  },
+  "thresholds": {
+    "critical_score": 95,
+    "high_score": 85,
+    "medium_score": 70,
+    "escalation_threshold": 60
+  }
+}

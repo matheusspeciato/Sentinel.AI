@@ -1,0 +1,60 @@
+version: '3.9'
+services:
+  orchestrator:
+    build: ./orchestrator
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USERNAME=sentinel
+      - DB_PASSWORD=sentinel
+      - DB_DATABASE=sentinel
+      - RABBITMQ_URL=amqp://sentinel:sentinel@rabbitmq:5672
+    depends_on:
+      - db
+      - rabbitmq
+  workers:
+    build: ./workers
+    environment:
+      - PYTHONUNBUFFERED=1
+      - RABBITMQ_URL=amqp://sentinel:sentinel@rabbitmq:5672
+      - ORCHESTRATOR_URL=http://orchestrator:3000
+    depends_on:
+      - db
+      - rabbitmq
+      - orchestrator
+  webapp:
+    build: ./webapp
+    ports:
+      - "8080:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3000
+    depends_on:
+      - orchestrator
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel
+      POSTGRES_DB: sentinel
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: sentinel
+      RABBITMQ_DEFAULT_PASS: sentinel
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+volumes:
+  db_data:

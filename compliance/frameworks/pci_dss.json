@@ -1,0 +1,108 @@
+{
+  "name": "pci_dss",
+  "title": "PCI Data Security Standard v4.0",
+  "description": "Payment Card Industry Data Security Standard requirements for organizations that handle credit card data",
+  "version": "4.0",
+  "controls": [
+    {
+      "control_id": "1.1.1",
+      "framework": "pci_dss",
+      "title": "Establish and maintain network security controls",
+      "description": "Processes and mechanisms for establishing and maintaining network security controls are defined and documented.",
+      "category": "Network Security",
+      "subcategory": "Firewall Configuration",
+      "risk_level": "high",
+      "requirements": [
+        "Document network security controls",
+        "Implement firewall configurations",
+        "Maintain network diagrams"
+      ],
+      "testing_procedures": [
+        "Review network security documentation",
+        "Examine firewall configurations",
+        "Verify network diagrams accuracy"
+      ],
+      "references": ["PCI DSS v4.0 Requirement 1"]
+    },
+    {
+      "control_id": "2.1.1",
+      "framework": "pci_dss",
+      "title": "Vendor-supplied defaults are always changed",
+      "description": "System passwords and other security parameters are changed from vendor-supplied defaults.",
+      "category": "Secure Configuration",
+      "subcategory": "Default Passwords",
+      "risk_level": "high",
+      "requirements": [
+        "Change all default passwords",
+        "Remove default accounts",
+        "Configure secure parameters"
+      ],
+      "testing_procedures": [
+        "Test for default passwords",
+        "Verify account configurations",
+        "Review security parameters"
+      ],
+      "references": ["PCI DSS v4.0 Requirement 2"]
+    },
+    {
+      "control_id": "3.1.1",
+      "framework": "pci_dss",
+      "title": "Processes and mechanisms for protecting stored cardholder data are defined and documented",
+      "description": "Data protection processes are documented and implemented to protect stored payment card data.",
+      "category": "Data Protection",
+      "subcategory": "Cardholder Data",
+      "risk_level": "critical",
+      "requirements": [
+        "Document data protection processes",
+        "Implement encryption for stored data",
+        "Restrict cardholder data storage"
+      ],
+      "testing_procedures": [
+        "Review data protection documentation",
+        "Test encryption implementation",
+        "Verify data storage restrictions"
+      ],
+      "references": ["PCI DSS v4.0 Requirement 3"]
+    },
+    {
+      "control_id": "4.1.1",
+      "framework": "pci_dss",
+      "title": "Processes and mechanisms for protecting cardholder data with strong cryptography during transmission",
+      "description": "Strong cryptography is used to protect cardholder data during transmission over open, public networks.",
+      "category": "Data Protection",
+      "subcategory": "Data Transmission",
+      "risk_level": "critical",
+      "requirements": [
+        "Use strong encryption for transmission",
+        "Implement secure protocols (TLS 1.2+)",
+        "Protect wireless transmissions"
+      ],
+      "testing_procedures": [
+        "Test encryption during transmission",
+        "Verify protocol versions",
+        "Review wireless security"
+      ],
+      "references": ["PCI DSS v4.0 Requirement 4"]
+    },
+    {
+      "control_id": "8.1.1",
+      "framework": "pci_dss",
+      "title": "Processes and mechanisms for identifying users and authenticating access",
+      "description": "User identification and authentication processes are defined and implemented.",
+      "category": "Access Control",
+      "subcategory": "User Authentication",
+      "risk_level": "high",
+      "requirements": [
+        "Unique user identification",
+        "Strong authentication mechanisms",
+        "Multi-factor authentication where required"
+      ],
+      "testing_procedures": [
+        "Review user identification processes",
+        "Test authentication mechanisms",
+        "Verify MFA implementation"
+      ],
+      "references": ["PCI DSS v4.0 Requirement 8"]
+    }
+  ]
+}

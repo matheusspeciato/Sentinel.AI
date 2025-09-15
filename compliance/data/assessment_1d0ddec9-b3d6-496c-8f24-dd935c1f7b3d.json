@@ -1,0 +1,198 @@
+{
+  "assessment_summary": {
+    "assessment_id": "1d0ddec9-b3d6-496c-8f24-dd935c1f7b3d",
+    "framework": "owasp_top10",
+    "asset_id": "web-app-production",
+    "assessment_date": "2025-09-13 15:28:39.630959+00:00",
+    "status": "ComplianceStatus.NON_COMPLIANT",
+    "score": 50.0,
+    "total_controls": 10,
+    "compliant_controls": 5,
+    "non_compliant_controls": 5,
+    "findings": [
+      "FIND-001",
+      "FIND-002",
+      "FIND-003",
+      "FIND-004",
+      "FIND-005",
+      "FIND-006",
+      "FIND-007",
+      "FIND-008",
+      "FIND-009",
+      "FIND-010"
+    ],
+    "gaps": [
+      "A01:2021",
+      "A02:2021",
+      "A03:2021",
+      "A07:2021",
+      "A06:2021"
+    ],
+    "recommendations": [
+      "Address A01:2021: Broken Access Control",
+      "Address A02:2021: Cryptographic Failures",
+      "Address A03:2021: Injection",
+      "Address A07:2021: Identification and Authentication Failures",
+      "Address A06:2021: Vulnerable and Outdated Components"
+    ],
+    "assessor": "auto",
+    "notes": ""
+  },
+  "gap_analysis": [
+    {
+      "control_id": "A01:2021",
+      "title": "Broken Access Control",
+      "description": "Access control enforces policy such that users cannot act outside of their intended permissions.",
+      "category": "Access Control",
+      "risk_level": "high",
+      "requirements": [
+        "Implement proper access controls",
+        "Validate user permissions",
+        "Prevent privilege escalation"
+      ],
+      "testing_procedures": [
+        "Test access control mechanisms",
+        "Verify authorization",
+        "Test for privilege escalation"
+      ]
+    },
+    {
+      "control_id": "A02:2021",
+      "title": "Cryptographic Failures",
+      "description": "Failures related to cryptography which often leads to sensitive data exposure.",
+      "category": "Cryptography",
+      "risk_level": "high",
+      "requirements": [
+        "Strong encryption",
+        "Proper key management",
+        "Secure data transmission"
+      ],
+      "testing_procedures": [
+        "Review encryption implementation",
+        "Test key management",
+        "Verify data protection"
+      ]
+    },
+    {
+      "control_id": "A03:2021",
+      "title": "Injection",
+      "description": "An application is vulnerable to injection attacks when user-supplied data is not validated, filtered, or sanitized.",
+      "category": "Input Validation",
+      "risk_level": "high",
+      "requirements": [
+        "Input validation",
+        "Parameterized queries",
+        "Output encoding"
+      ],
+      "testing_procedures": [
+        "Test for injection vulnerabilities",
+        "Review input validation",
+        "Verify parameterized queries"
+      ]
+    },
+    {
+      "control_id": "A07:2021",
+      "title": "Identification and Authentication Failures",
+      "description": "Confirmation of the user's identity, authentication, and session management is critical to protect against authentication-related attacks.",
+      "category": "Authentication",
+      "risk_level": "high",
+      "requirements": [
+        "Strong authentication",
+        "Session management",
+        "Password policies"
+      ],
+      "testing_procedures": [
+        "Test authentication mechanisms",
+        "Review session management",
+        "Verify password policies"
+      ]
+    },
+    {
+      "control_id": "A06:2021",
+      "title": "Vulnerable and Outdated Components",
+      "description": "Components run with the same privileges as the application. If a vulnerable component is exploited, such an attack can facilitate serious data loss.",
+      "category": "Component Security",
+      "risk_level": "high",
+      "requirements": [
+        "Component inventory",
+        "Vulnerability scanning",
+        "Update management"
+      ],
+      "testing_procedures": [
+        "Scan for vulnerable components",
+        "Review component inventory",
+        "Test update procedures"
+      ]
+    }
+  ],
+  "category_summary": {
+    "Access Control": {
+      "total": 1,
+      "compliant": 0,
+      "non_compliant": 1,
+      "score": 0.0
+    },
+    "Cryptography": {
+      "total": 1,
+      "compliant": 0,
+      "non_compliant": 1,
+      "score": 0.0
+    },
+    "Input Validation": {
+      "total": 2,
+      "compliant": 1,
+      "non_compliant": 1,
+      "score": 50.0
+    },
+    "Secure Design": {
+      "total": 1,
+      "compliant": 1,
+      "non_compliant": 0,
+      "score": 100.0
+    },
+    "Configuration": {
+      "total": 1,
+      "compliant": 1,
+      "non_compliant": 0,
+      "score": 100.0
+    },
+    "Component Security": {
+      "total": 1,
+      "compliant": 0,
+      "non_compliant": 1,
+      "score": 0.0
+    },
+    "Authentication": {
+      "total": 1,
+      "compliant": 0,
+      "non_compliant": 1,
+      "score": 0.0
+    },
+    "Integrity": {
+      "total": 1,
+      "compliant": 1,
+      "non_compliant": 0,
+      "score": 100.0
+    },
+    "Logging": {
+      "total": 1,
+      "compliant": 1,
+      "non_compliant": 0,
+      "score": 100.0
+    }
+  },
+  "recommendations": [
+    "Address A01:2021: Broken Access Control",
+    "Address A02:2021: Cryptographic Failures",
+    "Address A03:2021: Injection",
+    "Address A07:2021: Identification and Authentication Failures",
+    "Address A06:2021: Vulnerable and Outdated Components"
+  ],
+  "next_steps": [
+    "Review and prioritize identified gaps",
+    "Implement security controls for high-risk items",
+    "Develop remediation timeline",
+    "Schedule follow-up assessment"
+  ],
+  "generated_at": "2025-09-13T15:28:39.630959+00:00"
+}

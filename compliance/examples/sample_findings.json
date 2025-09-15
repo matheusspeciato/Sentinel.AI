@@ -1,0 +1,206 @@
+[
+  {
+    "id": "FIND-001",
+    "title": "SQL Injection Vulnerability",
+    "description": "SQL injection vulnerability found in user login form allowing database manipulation",
+    "type": "sql_injection",
+    "severity": "high",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "location": "/login",
+    "method": "POST",
+    "parameter": "username",
+    "evidence": {
+      "payload": "' OR 1=1 --",
+      "response_time": 1.2,
+      "status_code": 200
+    },
+    "cvss_score": 8.1,
+    "cwe_id": "CWE-89",
+    "owasp_category": "A03:2021"
+  },
+  {
+    "id": "FIND-002",
+    "title": "Broken Access Control",
+    "description": "Users can access other user's profile data by modifying user ID in URL",
+    "type": "access_control",
+    "severity": "high",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "location": "/profile/{user_id}",
+    "method": "GET",
+    "parameter": "user_id",
+    "evidence": {
+      "test_payload": "profile/123",
+      "unauthorized_access": true,
+      "data_exposed": "PII"
+    },
+    "cvss_score": 7.5,
+    "cwe_id": "CWE-284",
+    "owasp_category": "A01:2021"
+  },
+  {
+    "id": "FIND-003",
+    "title": "Weak Password Policy",
+    "description": "Password policy allows weak passwords with minimum 6 characters",
+    "type": "authentication",
+    "severity": "medium",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "location": "/register",
+    "method": "POST",
+    "parameter": "password",
+    "evidence": {
+      "min_length": 6,
+      "complexity_required": false,
+      "test_password": "123456"
+    },
+    "cvss_score": 5.3,
+    "cwe_id": "CWE-521",
+    "owasp_category": "A07:2021"
+  },
+  {
+    "id": "FIND-004",
+    "title": "Missing Security Headers",
+    "description": "Application missing critical security headers like HSTS, CSP, X-Frame-Options",
+    "type": "configuration",
+    "severity": "medium",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "location": "/*",
+    "method": "GET",
+    "evidence": {
+      "missing_headers": [
+        "Strict-Transport-Security",
+        "Content-Security-Policy",
+        "X-Frame-Options",
+        "X-Content-Type-Options"
+      ]
+    },
+    "cvss_score": 4.3,
+    "cwe_id": "CWE-693",
+    "owasp_category": "A05:2021"
+  },
+  {
+    "id": "FIND-005",
+    "title": "Outdated JavaScript Libraries",
+    "description": "Application uses outdated JavaScript libraries with known vulnerabilities",
+    "type": "component_vulnerability",
+    "severity": "high",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "evidence": {
+      "vulnerable_components": [
+        {
+          "name": "jquery",
+          "version": "2.1.4",
+          "latest_version": "3.6.4",
+          "vulnerabilities": ["CVE-2020-11022", "CVE-2020-11023"]
+        },
+        {
+          "name": "lodash",
+          "version": "4.17.11",
+          "latest_version": "4.17.21",
+          "vulnerabilities": ["CVE-2021-23337"]
+        }
+      ]
+    },
+    "cvss_score": 7.3,
+    "cwe_id": "CWE-1104",
+    "owasp_category": "A06:2021"
+  },
+  {
+    "id": "FIND-006",
+    "title": "Sensitive Data in Logs",
+    "description": "Application logs contain sensitive information including user credentials",
+    "type": "information_disclosure",
+    "severity": "medium",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "evidence": {
+      "log_entries": [
+        "User login attempt: username=admin, password=secret123",
+        "API call: /api/users?token=abc123def456"
+      ],
+      "sensitive_data_types": ["passwords", "tokens", "personal_data"]
+    },
+    "cvss_score": 5.7,
+    "cwe_id": "CWE-532",
+    "owasp_category": "A09:2021"
+  },
+  {
+    "id": "FIND-007",
+    "title": "Cross-Site Scripting (XSS)",
+    "description": "Reflected XSS vulnerability in search functionality",
+    "type": "xss",
+    "severity": "medium",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "location": "/search",
+    "method": "GET",
+    "parameter": "q",
+    "evidence": {
+      "payload": "<script>alert('XSS')</script>",
+      "reflected": true,
+      "filtered": false
+    },
+    "cvss_score": 6.1,
+    "cwe_id": "CWE-79",
+    "owasp_category": "A03:2021"
+  },
+  {
+    "id": "FIND-008",
+    "title": "Insecure Direct Object Reference",
+    "description": "Document download endpoint allows access to arbitrary files",
+    "type": "idor",
+    "severity": "high",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "location": "/download",
+    "method": "GET",
+    "parameter": "file_id",
+    "evidence": {
+      "test_payload": "file_id=../../../etc/passwd",
+      "file_accessible": true,
+      "path_traversal": true
+    },
+    "cvss_score": 7.7,
+    "cwe_id": "CWE-22",
+    "owasp_category": "A01:2021"
+  },
+  {
+    "id": "FIND-009",
+    "title": "Session Management Issues",
+    "description": "Session tokens not invalidated after logout and have no expiration",
+    "type": "session_management",
+    "severity": "medium",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "evidence": {
+      "token_invalidation": false,
+      "session_timeout": null,
+      "secure_flag": false,
+      "httponly_flag": false
+    },
+    "cvss_score": 5.4,
+    "cwe_id": "CWE-613",
+    "owasp_category": "A07:2021"
+  },
+  {
+    "id": "FIND-010",
+    "title": "Insufficient Cryptography",
+    "description": "Passwords stored using weak MD5 hashing algorithm",
+    "type": "cryptography",
+    "severity": "high",
+    "confidence": "high",
+    "asset_id": "web-app-production",
+    "evidence": {
+      "hashing_algorithm": "MD5",
+      "salt_used": false,
+      "recommended_algorithm": "bcrypt"
+    },
+    "cvss_score": 7.4,
+    "cwe_id": "CWE-327",
+    "owasp_category": "A02:2021"
+  }
+]

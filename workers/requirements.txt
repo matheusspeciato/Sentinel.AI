@@ -1,0 +1,27 @@
+# Dependências principais para scanners Python
+requests
+python-nmap
+semgrep
+sarif-om
+pika
+aiohttp
+
+# Web Scanner
+urllib3
+beautifulsoup4
+
+# Network Scanner
+python-nmap
+
+# Code Scanner
+GitPython
+safety
+
+# Cloud Scanner
+boto3
+azure-mgmt-core
+google-cloud-core
+
+# Utilities
+python-dateutil
+cryptography

@@ -1,0 +1,108 @@
+{
+  "name": "soc2",
+  "title": "SOC 2 Type II Trust Services Criteria",
+  "description": "Service Organization Control 2 reporting framework for service organizations",
+  "version": "2017",
+  "controls": [
+    {
+      "control_id": "CC1.1",
+      "framework": "soc2",
+      "title": "Control Environment - Demonstrates Commitment to Integrity and Ethical Values",
+      "description": "The entity demonstrates a commitment to integrity and ethical values.",
+      "category": "Common Criteria",
+      "subcategory": "Control Environment",
+      "risk_level": "medium",
+      "requirements": [
+        "Establish code of conduct",
+        "Communicate ethical standards",
+        "Address deviations from standards"
+      ],
+      "testing_procedures": [
+        "Review code of conduct",
+        "Test communication processes",
+        "Examine deviation handling"
+      ],
+      "references": ["SOC 2 Common Criteria"]
+    },
+    {
+      "control_id": "CC6.1",
+      "framework": "soc2",
+      "title": "Logical and Physical Access Controls",
+      "description": "The entity implements logical and physical access controls to protect against threats from sources outside its system boundaries.",
+      "category": "Common Criteria",
+      "subcategory": "Logical and Physical Access Controls",
+      "risk_level": "high",
+      "requirements": [
+        "Implement access controls",
+        "Protect against external threats",
+        "Monitor access activities"
+      ],
+      "testing_procedures": [
+        "Test access control implementation",
+        "Review threat protection",
+        "Examine access monitoring"
+      ],
+      "references": ["SOC 2 Common Criteria"]
+    },
+    {
+      "control_id": "A1.1",
+      "framework": "soc2",
+      "title": "Availability - System Availability",
+      "description": "The entity maintains system availability as committed or agreed.",
+      "category": "Availability",
+      "subcategory": "System Performance",
+      "risk_level": "high",
+      "requirements": [
+        "Monitor system availability",
+        "Implement redundancy",
+        "Establish recovery procedures"
+      ],
+      "testing_procedures": [
+        "Review availability monitoring",
+        "Test redundancy systems",
+        "Examine recovery procedures"
+      ],
+      "references": ["SOC 2 Availability Criteria"]
+    },
+    {
+      "control_id": "C1.1",
+      "framework": "soc2",
+      "title": "Confidentiality - Information Classification",
+      "description": "The entity identifies and maintains confidential information to meet the entity's objectives related to confidentiality.",
+      "category": "Confidentiality",
+      "subcategory": "Information Classification",
+      "risk_level": "high",
+      "requirements": [
+        "Classify confidential information",
+        "Implement protection measures",
+        "Control access to confidential data"
+      ],
+      "testing_procedures": [
+        "Review classification process",
+        "Test protection measures",
+        "Verify access controls"
+      ],
+      "references": ["SOC 2 Confidentiality Criteria"]
+    },
+    {
+      "control_id": "P1.1",
+      "framework": "soc2",
+      "title": "Privacy - Notice and Communication",
+      "description": "The entity provides notice to data subjects about its privacy practices.",
+      "category": "Privacy",
+      "subcategory": "Notice and Communication",
+      "risk_level": "medium",
+      "requirements": [
+        "Provide privacy notices",
+        "Communicate data practices",
+        "Update notices as needed"
+      ],
+      "testing_procedures": [
+        "Review privacy notices",
+        "Test communication methods",
+        "Verify notice updates"
+      ],
+      "references": ["SOC 2 Privacy Criteria"]
+    }
+  ]
+}
