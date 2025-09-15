@@ -373,31 +373,57 @@ export class AppController {
   private getFallbackNetworks() {
     const mockNetworks = [
       {
-        ssid: 'WiFi-Casa-123',
-        bssid: '00:11:22:33:44:55',
+        ssid: 'Casa_Principal_5G',
+        bssid: 'AA:BB:CC:DD:EE:FF',
         signal: -45,
-        security: 'WPA2',
+        security: 'WPA3',
+        channel: 36,
+        known: true,
+        available: true,
+        password: 'MinhaSenh@123',
+        source: 'demo'
+      },
+      {
+        ssid: 'Casa_Principal_2.4G',
+        bssid: 'AA:BB:CC:DD:EE:FE',
+        signal: -38,
+        security: 'WPA3',
         channel: 6,
-        known: false,
-        available: true
+        known: true,
+        available: true,
+        password: 'MinhaSenh@123',
+        source: 'demo'
       },
       {
-        ssid: 'WIFI_VIZINHO',
-        bssid: '66:77:88:99:AA:BB',
-        signal: -67,
-        security: 'WEP',
+        ssid: 'Rede_Irmao_WiFi',
+        bssid: 'BB:CC:DD:EE:FF:00',
+        signal: -55,
+        security: 'WPA2',
         channel: 11,
-        known: false,
-        available: true
+        known: true,
+        available: true,
+        password: 'IrmaoWiFi2024',
+        source: 'demo'
       },
       {
-        ssid: 'TP-LINK_Router',
+        ssid: 'NET_2G4A5B6C',
         bssid: 'CC:DD:EE:FF:00:11',
-        signal: -52,
+        signal: -67,
         security: 'WPA2',
         channel: 1,
         known: false,
-        available: true
+        available: true,
+        source: 'demo'
+      },
+      {
+        ssid: 'Claro_5G_2024',
+        bssid: 'DD:EE:FF:00:11:22',
+        signal: -72,
+        security: 'WPA2',
+        channel: 44,
+        known: false,
+        available: true,
+        source: 'demo'
       },
       {
         ssid: '',
@@ -406,14 +432,15 @@ export class AppController {
         security: 'WPA2',
         channel: 3,
         known: false,
-        available: true
+        available: true,
+        source: 'demo'
       }
     ];
 
     return {
       status: 'success',
       networks: mockNetworks,
-      message: `${mockNetworks.length} redes WiFi encontradas (dados de demonstração)`
+      message: `${mockNetworks.length} redes WiFi encontradas (Simulação: Casa Principal + Irmão + Vizinhança)`
     };
   }
 
