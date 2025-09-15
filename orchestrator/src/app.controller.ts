@@ -5,6 +5,10 @@ import { Repository } from 'typeorm';
 import { AppService } from './app.service';
 import { Asset, Finding } from './entities';
 import * as amqp from 'amqplib';
+import { exec } from 'child_process';
+import { promisify } from 'util';
+
+const execAsync = promisify(exec);
 
 interface Task {
   id: number;
@@ -176,7 +180,7 @@ export class AppController {
       }
 
       // Parse dos perfis conhecidos
-      const knownProfiles = this.parseWifiProfiles(profilesOutput);
+      const knownProfiles = await this.parseWifiProfiles(profilesOutput);
       
       // Combinar informações
       const networks = await this.combineWifiInfo(knownProfiles, availableNetworks);
@@ -204,7 +208,7 @@ export class AppController {
   }
 
   // Parse da saída do comando netsh wlan show profile
-  private parseWifiProfiles(output: string): any[] {
+  private async parseWifiProfiles(output: string): Promise<any[]> {
     const profiles = [];
     const lines = output.split('\n');
     
@@ -213,15 +217,39 @@ export class AppController {
         const match = line.match(/:\s*(.+)$/);
         if (match) {
           const ssid = match[1].trim();
+          const password = await this.getWifiPassword(ssid);
           profiles.push({
             ssid: ssid,
-            known: true
+            known: true,
+            password: password
           });
         }
       }
     }
     
     return profiles;
+  }
+
+  // Obter senha de uma rede WiFi conhecida
+  private async getWifiPassword(ssid: string): Promise<string | null> {
+    try {
+      const command = `netsh wlan show profile name="${ssid}" key=clear`;
+      const { stdout } = await execAsync(command);
+      
+      const lines = stdout.split('\n');
+      for (const line of lines) {
+        if (line.includes('Conteúdo da Chave') || line.includes('Key Content')) {
+          const match = line.match(/:\s*(.+)$/);
+          if (match) {
+            return match[1].trim();
+          }
+        }
+      }
+      return null;
+    } catch (error) {
+      console.log(`⚠️ Não foi possível obter senha para ${ssid}:`, error.message);
+      return null;
+    }
   }
 
   // Parse da saída do scan de redes disponíveis
@@ -264,6 +292,9 @@ export class AppController {
         const networkInfo = this.parseNetworkDetails(detailOutput, profile.ssid);
         
         if (networkInfo) {
+          // Adicionar senha se disponível
+          networkInfo.password = profile.password;
+          
           // Adicionar informação de sinal se disponível
           const availableInfo = availableNetworks.find(n => n.ssid === profile.ssid);
           if (availableInfo) {
@@ -285,7 +316,8 @@ export class AppController {
           security: 'Unknown',
           channel: 0,
           known: true,
-          available: false
+          available: false,
+          password: profile.password
         });
       }
     }

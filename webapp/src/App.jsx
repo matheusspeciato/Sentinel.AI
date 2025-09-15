@@ -335,6 +335,29 @@ function App() {
                       </div>
                     </div>
 
+                    {/* Senha da rede (se disponível) */}
+                    {network.password && (
+                      <div className="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <span className="font-medium text-yellow-800">🔑 Senha da Rede:</span>
+                            <div className="mt-1">
+                              <span className="font-mono bg-yellow-100 px-2 py-1 rounded text-yellow-900">
+                                {network.password}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-yellow-700">
+                            ⚠️ Informação sensível
+                          </div>
+                        </div>
+                        <div className="mt-2 text-xs text-yellow-700">
+                          <strong>Nota de Segurança:</strong> Esta senha foi encontrada nos perfis salvos do sistema. 
+                          Considere alterar senhas fracas ou compartilhadas.
+                        </div>
+                      </div>
+                    )}
+
                     {/* Barra de força do sinal */}
                     <div className="mb-2">
                       <div className="flex items-center space-x-2">
