@@ -1,0 +1,509 @@
+{
+  "scanner": "wifi_scanner",
+  "target": "local",
+  "findings": [
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: ELG_2G | BSSID: 84:1E:A3:75:E7:D0 | Sinal: 26% | Canal: 5 | Banda: 2,4 GHz",
+      "details": {
+        "ssid": "ELG_2G",
+        "bssid": "84:1E:A3:75:E7:D0",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "84:1E:A3:75:E7:D0",
+          "signal_percent": 26,
+          "channel": 5,
+          "frequency_mhz": null,
+          "radio_type": "802.11n",
+          "band": "2,4 GHz"
+        },
+        "channel": 5,
+        "band": "2,4 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: CAIFORA-5G | BSSID: D8:C6:78:80:AB:CA | Sinal: 60% | Canal: 149 | Banda: 5 GHz",
+      "details": {
+        "ssid": "CAIFORA-5G",
+        "bssid": "D8:C6:78:80:AB:CA",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "D8:C6:78:80:AB:CA",
+          "signal_percent": 60,
+          "channel": 149,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 149,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: CAIFORA-5G | BSSID: C0:3D:D9:C6:75:BF | Sinal: 75% | Canal: 149 | Banda: 5 GHz",
+      "details": {
+        "ssid": "CAIFORA-5G",
+        "bssid": "C0:3D:D9:C6:75:BF",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "C0:3D:D9:C6:75:BF",
+          "signal_percent": 75,
+          "channel": 149,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 149,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: CAIFORA | BSSID: C6:C6:78:80:AB:CA | Sinal: 60% | Canal: 149 | Banda: 5 GHz",
+      "details": {
+        "ssid": "CAIFORA",
+        "bssid": "C6:C6:78:80:AB:CA",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "C6:C6:78:80:AB:CA",
+          "signal_percent": 60,
+          "channel": 149,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 149,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: CAIFORA | BSSID: C6:C6:78:80:AB:CB | Sinal: 81% | Canal: 1 | Banda: 2,4 GHz",
+      "details": {
+        "ssid": "CAIFORA",
+        "bssid": "C6:C6:78:80:AB:CB",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "C6:C6:78:80:AB:CB",
+          "signal_percent": 81,
+          "channel": 1,
+          "frequency_mhz": null,
+          "radio_type": "802.11n",
+          "band": "2,4 GHz"
+        },
+        "channel": 1,
+        "band": "2,4 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: Rtoledo | BSSID: A4:33:D7:D8:0E:88 | Sinal: 80% | Canal: 6 | Banda: 2,4 GHz",
+      "details": {
+        "ssid": "Rtoledo",
+        "bssid": "A4:33:D7:D8:0E:88",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "A4:33:D7:D8:0E:88",
+          "signal_percent": 80,
+          "channel": 6,
+          "frequency_mhz": null,
+          "radio_type": "802.11n",
+          "band": "2,4 GHz"
+        },
+        "channel": 6,
+        "band": "2,4 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: Rtoledo | BSSID: A6:33:D7:D8:0E:8F | Sinal: 46% | Canal: 48 | Banda: 5 GHz",
+      "details": {
+        "ssid": "Rtoledo",
+        "bssid": "A6:33:D7:D8:0E:8F",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "A6:33:D7:D8:0E:8F",
+          "signal_percent": 46,
+          "channel": 48,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 48,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: Rtoledo-5G_EXT | BSSID: 40:ED:00:E2:FB:3F | Sinal: 46% | Canal: 48 | Banda: 5 GHz",
+      "details": {
+        "ssid": "Rtoledo-5G_EXT",
+        "bssid": "40:ED:00:E2:FB:3F",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "40:ED:00:E2:FB:3F",
+          "signal_percent": 46,
+          "channel": 48,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 48,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: Elisabete 2.4G | BSSID: 86:0A:62:96:EC:BE | Sinal: 53% | Canal: 149 | Banda: 5 GHz",
+      "details": {
+        "ssid": "Elisabete 2.4G",
+        "bssid": "86:0A:62:96:EC:BE",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "86:0A:62:96:EC:BE",
+          "signal_percent": 53,
+          "channel": 149,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 149,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: Elisabete 5G | BSSID: 90:0A:62:96:EC:BE | Sinal: 57% | Canal: 149 | Banda: 5 GHz",
+      "details": {
+        "ssid": "Elisabete 5G",
+        "bssid": "90:0A:62:96:EC:BE",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "90:0A:62:96:EC:BE",
+          "signal_percent": 57,
+          "channel": 149,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 149,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: VIVOFIBRA-ABC9 | BSSID: D8:C6:78:80:AB:CB | Sinal: 82% | Canal: 1 | Banda: 2,4 GHz",
+      "details": {
+        "ssid": "VIVOFIBRA-ABC9",
+        "bssid": "D8:C6:78:80:AB:CB",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "D8:C6:78:80:AB:CB",
+          "signal_percent": 82,
+          "channel": 1,
+          "frequency_mhz": null,
+          "radio_type": "802.11n",
+          "band": "2,4 GHz"
+        },
+        "channel": 1,
+        "band": "2,4 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: Rtoledo-5G | BSSID: A4:33:D7:D8:0E:8F | Sinal: 46% | Canal: 48 | Banda: 5 GHz",
+      "details": {
+        "ssid": "Rtoledo-5G",
+        "bssid": "A4:33:D7:D8:0E:8F",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "A4:33:D7:D8:0E:8F",
+          "signal_percent": 46,
+          "channel": 48,
+          "frequency_mhz": null,
+          "radio_type": "802.11ac",
+          "band": "5 GHz"
+        },
+        "channel": 48,
+        "band": "5 GHz",
+        "security_issues": []
+      }
+    },
+    {
+      "type": "wifi_network",
+      "severity": "info",
+      "description": "Rede WiFi: Bolinha_2.4GHz_EXT | BSSID: BC:07:1D:51:12:2E | Sinal: 38% | Canal: 8 | Banda: 2,4 GHz",
+      "details": {
+        "ssid": "Bolinha_2.4GHz_EXT",
+        "bssid": "BC:07:1D:51:12:2E",
+        "security": {
+          "auth": "WPA2-Personal",
+          "encryption": "CCMP"
+        },
+        "signal": {
+          "bssid": "BC:07:1D:51:12:2E",
+          "signal_percent": 38,
+          "channel": 8,
+          "frequency_mhz": null,
+          "radio_type": "802.11n",
+          "band": "2,4 GHz"
+        },
+        "channel": 8,
+        "band": "2,4 GHz",
+        "security_issues": []
+      }
+    }
+  ],
+  "evidence": {
+    "networks_found": 10,
+    "scan_method": "netsh wlan",
+    "raw_networks": [
+      {
+        "ssid": "ELG_2G",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "84:1E:A3:75:E7:D0",
+            "signal_percent": 26,
+            "channel": 5,
+            "frequency_mhz": null,
+            "radio_type": "802.11n",
+            "band": "2,4 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "CAIFORA-5G",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "D8:C6:78:80:AB:CA",
+            "signal_percent": 60,
+            "channel": 149,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          },
+          {
+            "bssid": "C0:3D:D9:C6:75:BF",
+            "signal_percent": 75,
+            "channel": 149,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "CAIFORA",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "C6:C6:78:80:AB:CA",
+            "signal_percent": 60,
+            "channel": 149,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          },
+          {
+            "bssid": "C6:C6:78:80:AB:CB",
+            "signal_percent": 81,
+            "channel": 1,
+            "frequency_mhz": null,
+            "radio_type": "802.11n",
+            "band": "2,4 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "Rtoledo",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "A4:33:D7:D8:0E:88",
+            "signal_percent": 80,
+            "channel": 6,
+            "frequency_mhz": null,
+            "radio_type": "802.11n",
+            "band": "2,4 GHz"
+          },
+          {
+            "bssid": "A6:33:D7:D8:0E:8F",
+            "signal_percent": 46,
+            "channel": 48,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "Rtoledo-5G_EXT",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "40:ED:00:E2:FB:3F",
+            "signal_percent": 46,
+            "channel": 48,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "Elisabete 2.4G",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "86:0A:62:96:EC:BE",
+            "signal_percent": 53,
+            "channel": 149,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "Elisabete 5G",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "90:0A:62:96:EC:BE",
+            "signal_percent": 57,
+            "channel": 149,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "VIVOFIBRA-ABC9",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "D8:C6:78:80:AB:CB",
+            "signal_percent": 82,
+            "channel": 1,
+            "frequency_mhz": null,
+            "radio_type": "802.11n",
+            "band": "2,4 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "Rtoledo-5G",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "A4:33:D7:D8:0E:8F",
+            "signal_percent": 46,
+            "channel": 48,
+            "frequency_mhz": null,
+            "radio_type": "802.11ac",
+            "band": "5 GHz"
+          }
+        ]
+      },
+      {
+        "ssid": "Bolinha_2.4GHz_EXT",
+        "network_type": "Infraestrutura",
+        "auth": "WPA2-Personal",
+        "encryption": "CCMP",
+        "bssids": [
+          {
+            "bssid": "BC:07:1D:51:12:2E",
+            "signal_percent": 38,
+            "channel": 8,
+            "frequency_mhz": null,
+            "radio_type": "802.11n",
+            "band": "2,4 GHz"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "completed"
+}

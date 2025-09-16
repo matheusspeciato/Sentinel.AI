@@ -18,10 +18,10 @@ interface RiskAssessment {
 @Injectable()
 export class RiskEngine {
   private severityScores = {
-    'low': 2,
-    'medium': 5, 
-    'high': 8,
-    'critical': 10
+    low: 2,
+    medium: 5,
+    high: 8,
+    critical: 10,
   };
 
   calculateRisk(finding: Finding, context?: any): RiskAssessment {
@@ -61,42 +61,46 @@ export class RiskEngine {
     return {
       risk_score,
       risk_level,
-      factors
+      factors,
     };
   }
 
   normalizeSARIF(finding: Finding, risk: RiskAssessment): any {
     return {
-      version: "2.1.0",
-      runs: [{
-        tool: {
-          driver: {
-            name: finding.scanner,
-            version: "1.0.0"
-          }
-        },
-        results: [{
-          ruleId: finding.rule_id || 'unknown',
-          message: {
-            text: finding.description
+      version: '2.1.0',
+      runs: [
+        {
+          tool: {
+            driver: {
+              name: finding.scanner,
+              version: '1.0.0',
+            },
           },
-          level: this.mapSeverityToSARIF(finding.severity),
-          properties: {
-            risk_score: risk.risk_score,
-            risk_level: risk.risk_level,
-            risk_factors: risk.factors
-          }
-        }]
-      }]
+          results: [
+            {
+              ruleId: finding.rule_id || 'unknown',
+              message: {
+                text: finding.description,
+              },
+              level: this.mapSeverityToSARIF(finding.severity),
+              properties: {
+                risk_score: risk.risk_score,
+                risk_level: risk.risk_level,
+                risk_factors: risk.factors,
+              },
+            },
+          ],
+        },
+      ],
     };
   }
 
   private mapSeverityToSARIF(severity: string): string {
     const mapping = {
-      'low': 'note',
-      'medium': 'warning', 
-      'high': 'error',
-      'critical': 'error'
+      low: 'note',
+      medium: 'warning',
+      high: 'error',
+      critical: 'error',
     };
     return mapping[severity] || 'note';
   }

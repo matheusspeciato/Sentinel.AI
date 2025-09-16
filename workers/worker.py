@@ -14,6 +14,7 @@ from web_scanner import WebScanner
 from network_scanner import NetworkScanner
 from code_scanner import CodeScanner
 from cloud_scanner import CloudScanner
+from wifi_scanner import WiFiScanner
 
 class SentinelWorker:
     def __init__(self):
@@ -31,7 +32,8 @@ class SentinelWorker:
             'web_scan': WebScanner(),
             'network_scan': NetworkScanner(), 
             'code_scan': CodeScanner(),
-            'cloud_scan': CloudScanner()
+            'cloud_scan': CloudScanner(),
+            'wifi_scan': WiFiScanner()
         }
         
     def process_task(self, ch, method, properties, body):
