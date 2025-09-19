@@ -18,14 +18,14 @@ from wifi_scanner import WiFiScanner
 
 class SentinelWorker:
     def __init__(self):
-        rabbitmq_url = os.getenv('RABBITMQ_URL', 'amqp://sentinel:sentinel@rabbitmq:5672')
-        self.orchestrator_url = os.getenv('ORCHESTRATOR_URL', 'http://orchestrator:3000')
+        rabbitmq_url = os.getenv('RABBITMQ_URL', 'amqp://sentinel:sentinel@localhost:5672')
+        self.orchestrator_url = os.getenv('ORCHESTRATOR_URL', 'http://localhost:3002')
         
         self.connection = pika.BlockingConnection(
             pika.URLParameters(rabbitmq_url)
         )
         self.channel = self.connection.channel()
-        self.channel.queue_declare(queue='scan_tasks')
+        self.channel.queue_declare(queue='scan_tasks', durable=True)
         
         # Inicializar scanners
         self.scanners = {

@@ -5,6 +5,7 @@ import platform
 import subprocess
 import json
 import re
+import time
 from typing import Dict, List, Any
 
 class WiFiScanner:
@@ -66,8 +67,27 @@ class WiFiScanner:
         osname = platform.system().lower()
         
         if "windows" in osname:
+            # Desconectar temporariamente para scan completo
+            try:
+                print("🔌 Desconectando temporariamente para scan completo...")
+                subprocess.run(["netsh", "wlan", "disconnect"], capture_output=True, timeout=10)
+                time.sleep(2)  # Aguardar desconexão
+            except Exception as e:
+                print(f"⚠️ Aviso: Não foi possível desconectar - {e}")
+            
+            # Executar scan
             out = self._run_command(["netsh", "wlan", "show", "networks", "mode=bssid"])
-            return self._parse_windows_netsh(out)
+            networks = self._parse_windows_netsh(out)
+            
+            # Reconectar à rede principal
+            try:
+                print("🔗 Reconectando à rede...")
+                subprocess.run(['netsh', 'wlan', 'connect', 'name=CAIFORA-5G'], capture_output=True, timeout=10)
+            except Exception as e:
+                print(f"⚠️ Aviso: Não foi possível reconectar automaticamente - {e}")
+            
+            return networks
+            
         elif "darwin" in osname:
             airport = "/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport"
             out = self._run_command([airport, "-s"])

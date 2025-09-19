@@ -3,7 +3,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AppService } from './app.service';
 import { Asset, Finding } from './entities';
-import * as amqp from 'amqplib';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 
@@ -42,9 +41,9 @@ export class AppController {
   async getWifiFindings(): Promise<Finding[]> {
     // Buscar findings específicos de WiFi scan
     const wifiFindings = await this.findingRepository.find({
-      where: { scanner: 'wifi_scanner' }
+      where: { scanner: 'wifi_scanner' },
     });
-    
+
     console.log(`📡 Retornando ${wifiFindings.length} findings de WiFi`);
     return wifiFindings;
   }
@@ -192,38 +191,68 @@ export class AppController {
     networks?: any[];
     message?: string;
   }> {
+    console.log('📶 Iniciando scan WiFi...');
+    
     try {
-      // Usar worker para scan de WiFi
-      const task = this.scheduleTask('wifi_scan');
+      console.log('🔄 Tentando usar worker Python...');
+      const workerResult = await this.scheduleWifiScanViaWorker();
+      return workerResult;
+    } catch (workerError) {
+      console.log('⚠️ Worker falhou, usando scan direto:', workerError.message);
+      return this.scanWifiDirect();
+    }
+  }
+
+  // Método para agendar scan WiFi via worker
+  private async scheduleWifiScanViaWorker(): Promise<{
+    status: string;
+    networks?: any[];
+    message?: string;
+  }> {
+    try {
+      console.log('🔄 Executando WiFi scan via worker Python...');
       
-      // Enviar tarefa para o worker
-      const scanData = {
-        id: task.id,
-        type: 'wifi_scan',
-        target: 'local',
-        asset_id: 1, // ID padrão para scan WiFi
-        config: {}
-      };
+      // Chamar o WiFi scanner Python diretamente
+      const { stdout } = await execAsync(
+        'python -c "import sys; import os; import io; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding=\'utf-8\'); sys.path.append(os.path.join(os.getcwd(), \'workers\', \'scanners\')); from wifi_scanner import WiFiScanner; import json; scanner = WiFiScanner(); result = scanner.scan(); print(json.dumps(result, ensure_ascii=False))"',
+        { 
+          timeout: 30000,
+          cwd: process.cwd().replace('/orchestrator', '').replace('\\orchestrator', ''),
+        },
+      );
       
-      // Se RabbitMQ estiver disponível, usar worker
-      try {
-        await this.sendTaskToWorker(scanData);
+      console.log('✅ Worker Python executado com sucesso');
+      
+      // Parse do resultado
+      const workerResult = JSON.parse(stdout.trim());
+      
+      if (workerResult && workerResult.findings) {
+        // Converter findings para formato de networks
+        const networks = workerResult.findings.map(finding => ({
+          ssid: finding.network_name || finding.ssid || 'Unknown',
+          source: 'worker_python',
+          authentication: finding.authentication || 'Unknown',
+          encryption: finding.encryption || 'Unknown',
+          signal: finding.signal || 'Unknown',
+          bssid: finding.bssid || 'Unknown',
+          isAvailable: true,
+          networkType: finding.network_type || 'Infrastructure',
+        }));
         
-        console.log(`📶 Scan WiFi enviado para worker - Task ID: ${task.id}`);
+        console.log(`📶 Worker retornou ${networks.length} redes WiFi`);
         
         return {
-          status: 'scheduled',
-          message: `Scan WiFi agendado via worker - Task ID: ${task.id}`,
+          status: 'success',
+          networks: networks,
+          message: `${networks.length} redes WiFi encontradas via Worker Python`,
         };
-      } catch (workerError) {
-        console.log('⚠️ Worker não disponível, executando scan direto...');
-        // Fallback para execução direta
-        return this.scanWifiDirect();
       }
+      
+      throw new Error('Worker não retornou dados válidos');
+      
     } catch (error) {
-      console.error('Erro ao agendar scan WiFi:', error);
-      // Fallback para execução direta em caso de erro
-      return this.scanWifiDirect();
+      console.error('❌ Erro ao usar worker Python:', error);
+      throw error;
     }
   }
 
@@ -234,49 +263,85 @@ export class AppController {
     message?: string;
   }> {
     try {
-      // Executar comando real para escanear redes WiFi no Windows
-      const { exec } = require('child_process');
-      const util = require('util');
-      const execAsync = util.promisify(exec);
-
       console.log('📶 Iniciando scan direto de redes WiFi...');
 
-      // Comando correto para escanear redes WiFi disponíveis
-      const { stdout: networksOutput } = await execAsync(
-        'netsh wlan show networks',
-      );
-      const { stdout: interfaceOutput } = await execAsync(
-        'netsh wlan show interfaces',
-      );
+      // Estratégia melhorada: Disconnect -> Scan -> Reconnect
+      let currentSSID = 'CAIFORA-5G'; // Rede padrão para reconectar
 
-      // Parse das redes disponíveis
-      const networks = this.parseAvailableNetworks(
-        networksOutput,
-        interfaceOutput,
-      );
+      try {
+        console.log('🔍 DEBUG: Iniciando tentativa de scan com disconnect');
 
-      // Se não conseguiu nenhuma rede real, usar dados de fallback
-      if (networks.length === 0) {
-        console.log(
-          '⚠️ Não foi possível detectar redes reais, usando dados de demonstração',
+        // 1. Capturar rede atual
+        const { stdout: currentInterface } = await execAsync(
+          'netsh wlan show interfaces',
         );
-        return this.getFallbackNetworks();
+        const ssidMatch = currentInterface.match(/SSID\s*:\s*(.+)/);
+        if (ssidMatch && ssidMatch[1].trim()) {
+          currentSSID = ssidMatch[1].trim();
+          console.log(`🔗 Rede atual detectada: ${currentSSID}`);
+        }
+
+        // 2. Desconectar temporariamente
+        console.log('🔌 Desconectando temporariamente para scan completo...');
+        await execAsync('netsh wlan disconnect');
+
+        // Aguardar desconexão
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
+        // 3. Executar scan completo
+        console.log('📡 Executando scan de redes...');
+        const { stdout: networksOutput } = await execAsync(
+          'netsh wlan show networks mode=bssid',
+        );
+
+        console.log('🔍 DEBUG: Comando netsh executado, processando output...');
+
+        // 4. Reconectar à rede original
+        console.log(`🔗 Reconectando à rede ${currentSSID}...`);
+        await execAsync(`netsh wlan connect name="${currentSSID}"`);
+
+        // Parse das redes encontradas
+        const networks = this.parseNetworksWithBSSID(networksOutput);
+
+        console.log(`� DEBUG: Parser retornou ${networks.length} redes`);
+        console.log(
+          `�📶 Scan WiFi completo realizado - ${networks.length} redes encontradas`,
+        );
+
+        return {
+          status: 'success',
+          networks: networks,
+          message: `${networks.length} redes WiFi encontradas (scan completo com disconnect/reconnect)`,
+        };
+      } catch (scanError) {
+        console.log('⚠️ Erro no scan com disconnect, tentando scan simples...');
+        console.log(
+          '🔍 DEBUG: Erro no scan com disconnect:',
+          scanError.message,
+        );
+
+        // Fallback: scan simples sem disconnect
+        const { stdout: networksOutput } = await execAsync(
+          'netsh wlan show networks mode=bssid',
+        );
+        const networks = this.parseNetworksWithBSSID(networksOutput);
+
+        console.log(
+          `🔍 DEBUG: Fallback parser retornou ${networks.length} redes`,
+        );
+
+        return {
+          status: 'success',
+          networks: networks,
+          message: `${networks.length} redes WiFi encontradas (scan simples)`,
+        };
       }
-
-      console.log(
-        `📶 Scan WiFi direto realizado - ${networks.length} redes encontradas`,
-      );
-
-      return {
-        status: 'success',
-        networks: networks,
-        message: `${networks.length} redes WiFi encontradas (scan direto)`,
-      };
     } catch (error) {
-      console.error('Erro ao escanear WiFi direto:', error);
-
-      // Em caso de erro, retornar dados de demonstração
-      console.log('⚠️ Erro no scan direto, usando dados de demonstração');
+      console.error('❌ Erro ao escanear WiFi direto:', error);
+      console.log(
+        '🔍 DEBUG: Caindo no getFallbackNetworks devido ao erro:',
+        error.message,
+      );
       return this.getFallbackNetworks();
     }
   }
@@ -491,27 +556,87 @@ export class AppController {
     return task;
   }
 
-  // Enviar tarefa para worker via RabbitMQ
-  private async sendTaskToWorker(taskData: any): Promise<void> {
-    try {
-      const connection = await amqp.connect(
-        process.env.RABBITMQ_URL || 'amqp://sentinel:sentinel@localhost:5672'
-      );
-      const channel = await connection.createChannel();
-      
-      await channel.assertQueue('scan_tasks');
-      
-      const message = JSON.stringify(taskData);
-      channel.sendToQueue('scan_tasks', Buffer.from(message));
-      
-      console.log(`📤 Tarefa enviada para worker: ${taskData.type} - ID: ${taskData.id}`);
-      
-      await channel.close();
-      await connection.close();
-    } catch (error) {
-      console.error('Erro ao enviar tarefa para worker:', error);
-      throw error;
+  private parseNetworksWithBSSID(networksOutput: string): any[] {
+    const networks = [];
+    const lines = networksOutput.split('\n');
+    let currentNetwork = null;
+
+    for (const line of lines) {
+      const trimmedLine = line.trim();
+
+      // Detectar nova rede pelo SSID
+      const ssidMatch = trimmedLine.match(/^SSID (\d+) : (.*)$/);
+      if (ssidMatch) {
+        // Salvar rede anterior se existir
+        if (currentNetwork) {
+          networks.push(currentNetwork);
+        }
+
+        // Iniciar nova rede
+        const ssid = ssidMatch[2].trim();
+        currentNetwork = {
+          ssid: ssid || '[Rede Oculta]',
+          source: 'real_scan_bssid',
+          isAvailable: true,
+          authentication: '',
+          encryption: '',
+          networkType: '',
+          signal: '',
+          bssids: [],
+        };
+        continue;
+      }
+
+      if (currentNetwork) {
+        // Parse de informações da rede
+        if (trimmedLine.startsWith('Tipo de rede')) {
+          currentNetwork.networkType = trimmedLine.split(':')[1]?.trim() || '';
+        } else if (trimmedLine.startsWith('Autenticação')) {
+          currentNetwork.authentication =
+            trimmedLine.split(':')[1]?.trim() || '';
+        } else if (trimmedLine.startsWith('Criptografia')) {
+          currentNetwork.encryption = trimmedLine.split(':')[1]?.trim() || '';
+        }
+
+        // Parse de BSSID
+        const bssidMatch = trimmedLine.match(
+          /^BSSID (\d+)\s*:\s*([a-fA-F0-9:]{17})/,
+        );
+        if (bssidMatch) {
+          currentNetwork.bssids.push({
+            bssid: bssidMatch[2],
+            signal: '',
+            channel: '',
+            frequency: '',
+          });
+        }
+
+        // Parse de informações do BSSID atual
+        if (currentNetwork.bssids.length > 0) {
+          const lastBssid =
+            currentNetwork.bssids[currentNetwork.bssids.length - 1];
+
+          if (trimmedLine.includes('Sinal')) {
+            lastBssid.signal = trimmedLine.split(':')[1]?.trim() || '';
+            // Usar sinal do primeiro BSSID como sinal principal da rede
+            if (!currentNetwork.signal) {
+              currentNetwork.signal = lastBssid.signal;
+            }
+          } else if (trimmedLine.includes('Canal')) {
+            lastBssid.channel = trimmedLine.split(':')[1]?.trim() || '';
+          } else if (trimmedLine.includes('Banda')) {
+            lastBssid.frequency = trimmedLine.split(':')[1]?.trim() || '';
+          }
+        }
+      }
     }
+
+    // Adicionar última rede
+    if (currentNetwork) {
+      networks.push(currentNetwork);
+    }
+
+    return networks;
   }
 
   private parseAvailableNetworks(

@@ -82,7 +82,11 @@ function App() {
       
       if (result.status === 'success') {
         setWifiNetworks(result.networks || []);
-        const isReal = result.networks?.some(net => net.source === 'real') || false;
+        const isReal = result.networks?.some(net => 
+          net.source === 'real_scan_bssid' || 
+          net.source === 'real' ||
+          net.source === 'real_scan'
+        ) || false;
         const dataType = isReal ? '(Scan Real do Sistema)' : '(Dados de Demonstração)';
         alert(`✅ Encontradas ${result.networks?.length || 0} redes WiFi ${dataType}`);
       } else {
